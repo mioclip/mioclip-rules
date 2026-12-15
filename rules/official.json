@@ -12,8 +12,8 @@
   },
   "author": "FlyClip Team",
   "homepage": "https://github.com/flyclip-app/flyclip-rules",
-  "version": "1.0.0",
-  "updatedAt": "2026-12-15T00:00:00Z",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-15T15:30:00Z",
   "minAppVersion": "0.1.0",
   "ttlSec": 43200,
   "rules": [
@@ -117,28 +117,83 @@
       }
     },
     {
-      "id": "office-pure-uia",
+      "id": "remote-control-apps",
       "name": {
-        "zh": "Office 与 WPS 办公套件（纯 UIA 无感取词）",
-        "en": "Microsoft Office & WPS (Pure UIA)"
+        "zh": "远程控制与串流软件（完全静默）",
+        "en": "Remote Desktop & Streaming Apps (Disabled)"
       },
       "description": {
-        "zh": "使用非侵入式纯 UIA 取词，避免与 Word/Excel/PPT/WPS 原生浮动工具栏冲突。",
-        "en": "Uses non-invasive Pure UIA mode to avoid conflicts with native Office and WPS floating toolbars."
+        "zh": "在 UU 远程等远程桌面与串流窗口内完全静默，避免宿主端工具条抢占远端鼠标拖拽与长按操作。",
+        "en": "Silences FlyClip inside remote control windows like UU Remote so local popups never intercept remote mouse gestures."
       },
       "kind": "app",
       "apiVersion": 1,
       "match": {
         "process": [
-          "excel.exe",
+          "gameviewer.exe",
+          "gameviewerserver.exe"
+        ]
+      },
+      "mode": "disabled"
+    },
+    {
+      "id": "office-docs-slides",
+      "name": {
+        "zh": "Office 与 WPS 文档/演示深度适配",
+        "en": "Office & WPS Docs/Slides Deep Adapter"
+      },
+      "description": {
+        "zh": "采用纯 UIA 无感取词并将工具条置于选区下方以避开原生浮动格式栏，支持文档正文、文本框与表格内的长按/双击粘贴。",
+        "en": "Uses non-invasive Pure UIA capture, anchors below selections to avoid native mini-toolbars, and enables paste inside pages, slides, and tables."
+      },
+      "kind": "adapter",
+      "apiVersion": 1,
+      "match": {
+        "process": [
           "winword.exe",
           "powerpnt.exe",
           "wps.exe",
-          "et.exe",
           "wpp.exe"
         ]
       },
-      "mode": "pure_uia"
+      "adapter": {
+        "mode": "pure_uia",
+        "preferPlace": "below",
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam"
+        ],
+        "clientAreaOnly": true
+      }
+    },
+    {
+      "id": "office-spreadsheets",
+      "name": {
+        "zh": "Excel 与 WPS 表格深度适配",
+        "en": "Excel & WPS Spreadsheets Deep Adapter"
+      },
+      "description": {
+        "zh": "框选单元格与拖拽行列时自动静默（不触发蚂蚁线），双击进入单元格或公式栏出现文本光标时支持取词与长按/双击粘贴。",
+        "en": "Silences non-IBeam cell range drags (no marching ants) while enabling selection capture and paste inside active cells and the formula bar."
+      },
+      "kind": "adapter",
+      "apiVersion": 1,
+      "match": {
+        "process": [
+          "excel.exe",
+          "et.exe"
+        ]
+      },
+      "adapter": {
+        "mode": "pure_uia",
+        "suppressNonIbeam": true,
+        "preferPlace": "below",
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam"
+        ],
+        "clientAreaOnly": true
+      }
     },
     {
       "id": "pdf-caj-readers",

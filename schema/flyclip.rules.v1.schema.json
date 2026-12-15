@@ -91,6 +91,7 @@
             "allowCtrlC": { "type": "boolean" },
             "allowDeferred": { "type": "boolean" },
             "isBrowser": { "type": "boolean" },
+            "preferPlace": { "type": "string", "enum": ["auto", "below", "above"] },
             "addressBarIds": { "type": "array", "items": { "type": "string" } },
             "titleSuffixes": { "type": "array", "items": { "type": "string" } }
           }
