@@ -81,7 +81,7 @@
             },
             "editableCursors": {
               "type": "array",
-              "items": { "type": "string", "enum": ["ibeam", "arrow", "hidden"] }
+              "items": { "type": "string", "enum": ["ibeam", "arrow", "hidden", "custom"] }
             },
             "clientAreaOnly": { "type": "boolean" },
             "suppressNonIbeam": { "type": "boolean" },

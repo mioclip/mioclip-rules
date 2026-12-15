@@ -12,8 +12,8 @@
   },
   "author": "FlyClip Team",
   "homepage": "https://github.com/flyclip-app/flyclip-rules",
-  "version": "1.1.0",
-  "updatedAt": "2026-12-15T15:30:00Z",
+  "version": "1.1.1",
+  "updatedAt": "2026-12-15T15:50:00Z",
   "minAppVersion": "0.1.0",
   "ttlSec": 43200,
   "rules": [
@@ -139,21 +139,19 @@
     {
       "id": "office-docs-slides",
       "name": {
-        "zh": "Office 与 WPS 文档/演示深度适配",
-        "en": "Office & WPS Docs/Slides Deep Adapter"
+        "zh": "Microsoft Word 与 PowerPoint 深度适配",
+        "en": "Microsoft Word & PowerPoint Deep Adapter"
       },
       "description": {
-        "zh": "采用纯 UIA 无感取词并将工具条置于选区下方以避开原生浮动格式栏，支持文档正文、文本框与表格内的长按/双击粘贴。",
-        "en": "Uses non-invasive Pure UIA capture, anchors below selections to avoid native mini-toolbars, and enables paste inside pages, slides, and tables."
+        "zh": "采用纯 UIA 无感取词并将工具条置于选区下方以避开原生浮动格式栏，支持文档正文与文本框内的长按/双击粘贴。",
+        "en": "Uses non-invasive Pure UIA capture, anchors below selections to avoid native mini-toolbars, and enables paste inside pages and slides."
       },
       "kind": "adapter",
       "apiVersion": 1,
       "match": {
         "process": [
           "winword.exe",
-          "powerpnt.exe",
-          "wps.exe",
-          "wpp.exe"
+          "powerpnt.exe"
         ]
       },
       "adapter": {
@@ -162,6 +160,37 @@
         "editable": "client_cursors",
         "editableCursors": [
           "ibeam"
+        ],
+        "clientAreaOnly": true
+      }
+    },
+    {
+      "id": "wps-docs-slides",
+      "name": {
+        "zh": "WPS 文字与演示深度适配",
+        "en": "WPS Writer & Presentation Deep Adapter"
+      },
+      "description": {
+        "zh": "兼容 WPS 自绘文本光标与分阶段剪贴板，支持纯 UIA 取词及文本编辑区长按/双击粘贴。",
+        "en": "Supports WPS custom text cursors, Pure UIA capture, below-selection placement, and staged clipboard compatibility."
+      },
+      "kind": "adapter",
+      "apiVersion": 1,
+      "match": {
+        "process": [
+          "wps.exe",
+          "wpp.exe"
+        ]
+      },
+      "adapter": {
+        "mode": "pure_uia",
+        "cursorExempt": true,
+        "stagedWriteMs": 135,
+        "preferPlace": "below",
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam",
+          "custom"
         ],
         "clientAreaOnly": true
       }
