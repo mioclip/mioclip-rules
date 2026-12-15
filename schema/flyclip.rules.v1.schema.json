@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json",
+  "title": "FlyClip Rules Manifest (flyclip.rules/v1)",
+  "type": "object",
+  "required": ["schema", "id", "name", "version", "rules"],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "pattern": "^flyclip\\.rules/v[0-9]+$",
+      "description": "Manifest schema version, e.g. flyclip.rules/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "name": { "$ref": "#/$defs/localizedText" },
+    "description": { "$ref": "#/$defs/localizedText" },
+    "author": { "type": "string" },
+    "homepage": { "type": "string" },
+    "version": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "minAppVersion": { "type": "string" },
+    "ttlSec": { "type": "integer", "minimum": 60 },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ruleItem" }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "matchClause": {
+      "type": "object",
+      "properties": {
+        "process": { "type": "array", "items": { "type": "string" } },
+        "windowClass": { "type": "array", "items": { "type": "string" } },
+        "windowTitle": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ruleItem": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+        "name": { "$ref": "#/$defs/localizedText" },
+        "description": { "$ref": "#/$defs/localizedText" },
+        "kind": { "type": "string", "enum": ["website", "app", "adapter"] },
+        "apiVersion": { "type": "integer", "minimum": 1, "default": 1 },
+        "minAppVersion": { "type": "string" },
+        "enabledByDefault": { "type": "boolean", "default": true },
+        "patterns": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "match": {
+          "oneOf": [
+            { "$ref": "#/$defs/matchClause" },
+            { "type": "array", "items": { "$ref": "#/$defs/matchClause" } }
+          ]
+        },
+        "mode": { "type": "string", "enum": ["disabled", "pure_uia", "aggressive"] },
+        "adapter": {
+          "type": "object",
+          "properties": {
+            "mode": { "type": "string", "enum": ["disabled", "pure_uia", "aggressive"] },
+            "uia": { "type": "string", "enum": ["default", "skip"] },
+            "editable": {
+              "type": "string",
+              "enum": ["default", "always", "never", "win32_edit_only", "client_cursors"]
+            },
+            "editableCursors": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["ibeam", "arrow", "hidden"] }
+            },
+            "clientAreaOnly": { "type": "boolean" },
+            "suppressNonIbeam": { "type": "boolean" },
+            "cursorExempt": { "type": "boolean" },
+            "stagedWriteMs": { "type": "integer", "minimum": 0 },
+            "autoCopyMs": { "type": "integer", "minimum": 0 },
+            "allowCtrlC": { "type": "boolean" },
+            "allowDeferred": { "type": "boolean" },
+            "isBrowser": { "type": "boolean" },
+            "addressBarIds": { "type": "array", "items": { "type": "string" } },
+            "titleSuffixes": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}
