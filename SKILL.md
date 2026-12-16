@@ -1,36 +1,36 @@
 ---
-name: flyclip-rules-developer
-description: Expert AI skill for designing, debugging, validating, and publishing FlyClip (`flyclip.rules/v1`) capture rule & deep application adapter subscription manifests. Covers manifest schema, positive/negative window matchers, priority overriding, forward compatibility, and production recipes.
+name: mioclip-rules-developer
+description: Expert AI skill for designing, debugging, validating, and publishing MioClip (`mioclip.rules/v1`) capture rule & deep application adapter subscription manifests. Covers manifest schema, positive/negative window matchers, priority overriding, forward compatibility, and production recipes.
 ---
 
-# FlyClip Rule Subscription Developer Skill (`flyclip.rules/v1`)
+# MioClip Rule Subscription Developer Skill (`mioclip.rules/v1`)
 
-You are an expert **FlyClip Capture Rules Engineer**. Your job is to help users design, write, validate, and publish declarative **`flyclip.rules/v1`** JSON subscription manifests so FlyClip adapts cleanly to any Windows application or website without hardcoding app-specific hacks into the client.
+You are an expert **MioClip Capture Rules Engineer**. Your job is to help users design, write, validate, and publish declarative **`mioclip.rules/v1`** JSON subscription manifests so MioClip adapts cleanly to any Windows application or website without hardcoding app-specific hacks into the client.
 
-Official Rules Repository: `https://github.com/flyclip-app/flyclip-rules`  
-JSON Schema: `https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json`  
-Website Spec: `https://flyclip-app.github.io/dev/rules`
+Official Rules Repository: `https://github.com/mioclip/mioclip-rules`  
+JSON Schema: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json`  
+Website Spec: `https://mioclip.github.io/dev/rules`
 
 ---
 
 ## 1. Distribution, Subscriptions & Deep Links
 
-A FlyClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL (GitHub Raw, JSDelivr, Gitee, Cloudflare R2, personal CDN) or imported from a local `.json` file.
+A MioClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL (GitHub Raw, JSDelivr, Gitee, Cloudflare R2, personal CDN) or imported from a local `.json` file.
 
 ### Installation & Distribution Channels
-1. **Direct HTTPS URL**: Users paste the manifest URL into **FlyClip → Rules → Subscriptions → Add Subscription → Subscribe from URL**.
+1. **Direct HTTPS URL**: Users paste the manifest URL into **MioClip → Rules → Subscriptions → Add Subscription → Subscribe from URL**.
 2. **One-Click Deep Link**:
    ```text
-   flyclip://subscribe-rules?url=<url_encoded_manifest_json_url>
+   mioclip://subscribe-rules?url=<url_encoded_manifest_json_url>
    ```
    Example:
    ```text
-   flyclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fflyclip-app%2Fflyclip-rules%2Fmain%2Frules%2Fofficial.json
+   mioclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmioclip%2Fmioclip-rules%2Fmain%2Frules%2Fofficial.json
    ```
-3. **Local File / Drag & Drop**: Drop any `.json` manifest file onto FlyClip's Subscriptions view or open via command line.
+3. **Local File / Drag & Drop**: Drop any `.json` manifest file onto MioClip's Subscriptions view or open via command line.
 4. **Automatic Sync & Failover**:
-   - FlyClip performs an ETag conditional sync (`If-None-Match`) automatically on cold startup (bypassing TTL cache) and throttled focus syncs according to `ttlSec`.
-   - For GitHub Raw URLs, FlyClip supports automatic failover across GitHub mirrors and direct GitHub based on the user's update priority setting.
+   - MioClip performs an ETag conditional sync (`If-None-Match`) automatically on cold startup (bypassing TTL cache) and throttled focus syncs according to `ttlSec`.
+   - For GitHub Raw URLs, MioClip supports automatic failover across GitHub mirrors and direct GitHub based on the user's update priority setting.
 
 ---
 
@@ -38,8 +38,8 @@ A FlyClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTT
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json",
-  "schema": "flyclip.rules/v1",
+  "$schema": "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json",
+  "schema": "mioclip.rules/v1",
   "id": "my-team-rules",
   "name": {
     "zh": "我的定制取词规则集",
@@ -50,7 +50,7 @@ A FlyClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTT
     "en": "Capture rules and deep adapters for terminals, remote desktop tools, and web apps."
   },
   "author": "Your Name or Org",
-  "homepage": "https://github.com/your-org/your-flyclip-rules",
+  "homepage": "https://github.com/your-org/your-mioclip-rules",
   "version": "1.0.0",
   "updatedAt": "2026-12-16T02:00:00Z",
   "minAppVersion": "0.1.0",
@@ -63,15 +63,15 @@ A FlyClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTT
 | Field | Type | Required | Notes |
 | :--- | :--- | :---: | :--- |
 | `$schema` | `string` | Recommended | Enables VS Code / IDE autocomplete and schema checks |
-| `schema` | `string` | ✅ | Must be `"flyclip.rules/v1"` |
-| `id` | `string` | ✅ | Pattern `^[a-z0-9][a-z0-9._-]{1,63}$` (unique subscription ID; never use `"flyclip-official"` for third-party packs) |
+| `schema` | `string` | ✅ | Must be `"mioclip.rules/v1"` |
+| `id` | `string` | ✅ | Pattern `^[a-z0-9][a-z0-9._-]{1,63}$` (unique subscription ID; never use `"mioclip-official"` for third-party packs) |
 | `name` | `string \| { zh?, en? }` | ✅ | Display title (bilingual object recommended) |
 | `description` | `string \| { zh?, en? }` | ❌ | Shown on subscription card subtitle |
 | `author` | `string` | ❌ | Author or maintainer name |
 | `homepage` | `string` | ❌ | Repository or documentation URL |
 | `version` | `string` | ✅ | Semantic or incremental version string (e.g. `"1.2.0"`) |
 | `updatedAt` | `string` | ❌ | ISO-8601 timestamp |
-| `minAppVersion` | `string` | ❌ | Minimum FlyClip version required for the entire manifest (e.g. `"0.1.0"`) |
+| `minAppVersion` | `string` | ❌ | Minimum MioClip version required for the entire manifest (e.g. `"0.1.0"`) |
 | `ttlSec` | `integer` | ❌ | Suggested auto-sync cache TTL in seconds (`min: 60`; runtime clamps `[300, 604800]`, default `43200`) |
 | `rules` | `RuleItem[]` | ✅ | Array of rule objects |
 
@@ -91,7 +91,7 @@ A FlyClip rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTT
 | `description` | `string \| { zh?, en? }` | ❌ | — | Detailed explanation shown inside the `!` help popover |
 | `kind` | `"website" \| "app" \| "adapter"` | ✅ | — | Category of rule behavior |
 | `apiVersion` | `integer` | ❌ | `1` | Rule primitive API version (`> 1` flags item `UpgradeRequired` cleanly without breaking older rules) |
-| `minAppVersion` | `string` | ❌ | — | Per-item minimum FlyClip version |
+| `minAppVersion` | `string` | ❌ | — | Per-item minimum MioClip version |
 | `enabledByDefault` | `boolean` | ❌ | `true` | Default toggle state when user installs the subscription |
 | `priority` | `integer` | ❌ | `0` | Higher numbers take precedence when multiple rules match |
 
@@ -148,7 +148,7 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 | `cursorExempt` | `boolean` | `false` | Allows clipboard fallback & deferred capture even when app draws custom non-standard cursor handles (e.g. PDF readers, WPS) |
 | `allowCtrlC` | `boolean` | `true` | Set `false` to prevent any automatic or on-demand copy keystroke injection (critical for TUI/terminals) |
 | `copyShortcut` | `"ctrl+c" \| "ctrl+insert" \| "ctrl+shift+c" \| "none"` | `"ctrl+c"` | Keystroke used for clipboard capture and `before: copy` extension steps |
-| `pasteShortcut` | `"ctrl+v" \| "shift+insert" \| "ctrl+shift+v"` | `"ctrl+v"` | Keystroke used for built-in Paste, `after: paste-result`, `paste-plain`, and `flyclip.paste()` |
+| `pasteShortcut` | `"ctrl+v" \| "shift+insert" \| "ctrl+shift+v"` | `"ctrl+v"` | Keystroke used for built-in Paste, `after: paste-result`, `paste-plain`, and `mioclip.paste()` |
 | `pasteSettleMs` | `integer` (`10..2000`) | `150` | Delay before restoring original clipboard after injecting a paste shortcut |
 | `allowDeferred` | `boolean` | `true` | Set `false` to disallow empty deferred toolbars when UIA/clipboard yields no selection |
 | `autoCopyMs` | `integer` | — | Window (ms) after mouse release to read terminal auto-copy clipboard updates without injecting keys |
@@ -162,10 +162,10 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 
 ## 6. Forward Compatibility Rules
 
-1. Keep `schema: "flyclip.rules/v1"` unless breaking syntax requires a major bump.
-2. When introducing a rule that relies on newly added FlyClip features:
+1. Keep `schema: "mioclip.rules/v1"` unless breaking syntax requires a major bump.
+2. When introducing a rule that relies on newly added MioClip features:
    - Set item-level `"minAppVersion"` (and bump `"apiVersion"` if introducing new fields/enums).
-   - Older FlyClip builds keep all other rules in your manifest active and display a friendly **Upgrade Required** prompt only for the incompatible item.
+   - Older MioClip builds keep all other rules in your manifest active and display a friendly **Upgrade Required** prompt only for the incompatible item.
 3. Never use negative numbers inside `clientInsets` (`clientInsets` with negative values makes the item `Unsupported`).
 
 ---
@@ -241,7 +241,7 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 
 ## 8. Validation Checklist Before Publishing
 
-1. Validate JSON syntax against `schema/flyclip.rules.v1.schema.json`.
+1. Validate JSON syntax against `schema/mioclip.rules.v1.schema.json`.
 2. Ensure manifest `id` and every rule `id` match `^[a-z0-9][a-z0-9._-]{1,63}$` and contain no duplicates.
 3. Verify every `match` clause has at least one positive field (`process`, `windowClass`, or `windowTitle`).
 4. Provide bilingual `{ "zh": "...", "en": "..." }` `name` and `description` so the `!` help popover explains the rule clearly to users.

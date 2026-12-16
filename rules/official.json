@@ -1,17 +1,17 @@
 {
-  "$schema": "../schema/flyclip.rules.v1.schema.json",
-  "schema": "flyclip.rules/v1",
-  "id": "flyclip-official",
+  "$schema": "../schema/mioclip.rules.v1.schema.json",
+  "schema": "mioclip.rules/v1",
+  "id": "mioclip-official",
   "name": {
-    "zh": "FlyClip 官方规则集",
-    "en": "FlyClip Official Rules"
+    "zh": "MioClip 官方规则集",
+    "en": "MioClip Official Rules"
   },
   "description": {
     "zh": "官方维护的应用取词策略、深度输入区适配与系统工具防误触规则。",
     "en": "Official capture strategies, deep input-area adapters, and false-trigger prevention rules."
   },
-  "author": "FlyClip Team",
-  "homepage": "https://github.com/flyclip-app/flyclip-rules",
+  "author": "MioClip Team",
+  "homepage": "https://github.com/mioclip/mioclip-rules",
   "version": "1.2.0",
   "updatedAt": "2026-12-16T02:10:00Z",
   "minAppVersion": "0.1.0",
@@ -124,7 +124,7 @@
       },
       "description": {
         "zh": "在 UU 远程等远程桌面与串流窗口内完全静默，避免宿主端工具条抢占远端鼠标拖拽与长按操作。",
-        "en": "Silences FlyClip inside remote control windows like UU Remote so local popups never intercept remote mouse gestures."
+        "en": "Silences MioClip inside remote control windows like UU Remote so local popups never intercept remote mouse gestures."
       },
       "kind": "app",
       "apiVersion": 1,

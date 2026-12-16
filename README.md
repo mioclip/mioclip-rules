@@ -1,22 +1,22 @@
-# FlyClip Official Rules (`flyclip-rules`)
+# MioClip Official Rules (`mioclip-rules`)
 
-Official declarative rules and deep application adapters for [FlyClip](https://github.com/flyclip-app/flyclip).
+Official declarative rules and deep application adapters for [MioClip](https://github.com/mioclip/mioclip).
 
 ## Subscription URL
 
-Add this URL inside **FlyClip → Rules → Subscriptions → Add Subscription**:
+Add this URL inside **MioClip → Rules → Subscriptions → Add Subscription**:
 
 ```text
-https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/rules/official.json
+https://raw.githubusercontent.com/mioclip/mioclip-rules/main/rules/official.json
 ```
 
 One-click subscribe link:
 
 ```text
-flyclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fflyclip-app%2Fflyclip-rules%2Fmain%2Frules%2Fofficial.json
+mioclip://subscribe-rules?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmioclip%2Fmioclip-rules%2Fmain%2Frules%2Fofficial.json
 ```
 
-## Rule Format (`flyclip.rules/v1`)
+## Rule Format (`mioclip.rules/v1`)
 
 A rule manifest supports three rule kinds:
 
@@ -26,8 +26,8 @@ A rule manifest supports three rule kinds:
 
 ## Documentation & AI Skill
 
-- **Authoring Guide & Full Schema Reference**: [https://flyclip-app.github.io/dev/rules](https://flyclip-app.github.io/dev/rules) (中文: [https://flyclip-app.github.io/zh/dev/rules](https://flyclip-app.github.io/zh/dev/rules))
-- **AI Rule Developer Skill (`SKILL.md`)**: [`SKILL.md`](SKILL.md) (Raw: `https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/SKILL.md`)
-- **JSON Schema**: [`schema/flyclip.rules.v1.schema.json`](schema/flyclip.rules.v1.schema.json)
+- **Authoring Guide & Full Schema Reference**: [https://mioclip.github.io/dev/rules](https://mioclip.github.io/dev/rules) (中文: [https://mioclip.github.io/zh/dev/rules](https://mioclip.github.io/zh/dev/rules))
+- **AI Rule Developer Skill (`SKILL.md`)**: [`SKILL.md`](SKILL.md) (Raw: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md`)
+- **JSON Schema**: [`schema/mioclip.rules.v1.schema.json`](schema/mioclip.rules.v1.schema.json)
 
-Unknown future fields and higher-version rule items follow forward-compatibility semantics: valid rules stay active while newer incompatible items clearly prompt the user to upgrade FlyClip.
+Unknown future fields and higher-version rule items follow forward-compatibility semantics: valid rules stay active while newer incompatible items clearly prompt the user to upgrade MioClip.

@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/flyclip-app/flyclip-rules/main/schema/flyclip.rules.v1.schema.json",
-  "title": "FlyClip Rules Manifest (flyclip.rules/v1)",
+  "$id": "https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json",
+  "title": "MioClip Rules Manifest (mioclip.rules/v1)",
   "type": "object",
   "required": ["schema", "id", "name", "version", "rules"],
   "properties": {
     "schema": {
       "type": "string",
-      "pattern": "^flyclip\\.rules/v[0-9]+$",
-      "description": "Manifest schema version, e.g. flyclip.rules/v1"
+      "pattern": "^mioclip\\.rules/v[0-9]+$",
+      "description": "Manifest schema version, e.g. mioclip.rules/v1"
     },
     "id": {
       "type": "string",
