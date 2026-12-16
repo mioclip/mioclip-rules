@@ -45,7 +45,19 @@
       "properties": {
         "process": { "type": "array", "items": { "type": "string" } },
         "windowClass": { "type": "array", "items": { "type": "string" } },
-        "windowTitle": { "type": "array", "items": { "type": "string" } }
+        "windowTitle": { "type": "array", "items": { "type": "string" } },
+        "excludeProcess": { "type": "array", "items": { "type": "string" } },
+        "excludeWindowClass": { "type": "array", "items": { "type": "string" } },
+        "excludeWindowTitle": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "windowInsets": {
+      "type": "object",
+      "properties": {
+        "top": { "type": "integer", "minimum": 0 },
+        "right": { "type": "integer", "minimum": 0 },
+        "bottom": { "type": "integer", "minimum": 0 },
+        "left": { "type": "integer", "minimum": 0 }
       }
     },
     "ruleItem": {
@@ -59,6 +71,7 @@
         "apiVersion": { "type": "integer", "minimum": 1, "default": 1 },
         "minAppVersion": { "type": "string" },
         "enabledByDefault": { "type": "boolean", "default": true },
+        "priority": { "type": "integer", "default": 0 },
         "patterns": {
           "type": "array",
           "items": { "type": "string" }
@@ -84,12 +97,29 @@
               "items": { "type": "string", "enum": ["ibeam", "arrow", "hidden", "custom"] }
             },
             "clientAreaOnly": { "type": "boolean" },
+            "clientInsets": { "$ref": "#/$defs/windowInsets" },
             "suppressNonIbeam": { "type": "boolean" },
             "cursorExempt": { "type": "boolean" },
+            "disableTriggers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["drag", "double_click", "shift_click", "hold"]
+              }
+            },
             "stagedWriteMs": { "type": "integer", "minimum": 0 },
             "autoCopyMs": { "type": "integer", "minimum": 0 },
             "allowCtrlC": { "type": "boolean" },
             "allowDeferred": { "type": "boolean" },
+            "copyShortcut": {
+              "type": "string",
+              "enum": ["ctrl+c", "ctrl+insert", "ctrl+shift+c", "none", "ctrl_c", "ctrl_insert", "ctrl_shift_c"]
+            },
+            "pasteShortcut": {
+              "type": "string",
+              "enum": ["ctrl+v", "shift+insert", "ctrl+shift+v", "ctrl_v", "shift_insert", "ctrl_shift_v"]
+            },
+            "pasteSettleMs": { "type": "integer", "minimum": 10, "maximum": 2000 },
             "isBrowser": { "type": "boolean" },
             "preferPlace": { "type": "string", "enum": ["auto", "below", "above"] },
             "addressBarIds": { "type": "array", "items": { "type": "string" } },

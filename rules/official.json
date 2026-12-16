@@ -12,8 +12,8 @@
   },
   "author": "FlyClip Team",
   "homepage": "https://github.com/flyclip-app/flyclip-rules",
-  "version": "1.1.1",
-  "updatedAt": "2026-12-15T15:50:00Z",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-16T02:10:00Z",
   "minAppVersion": "0.1.0",
   "ttlSec": 43200,
   "rules": [
@@ -278,6 +278,46 @@
           "arrow",
           "hidden"
         ],
+        "clientAreaOnly": true,
+        "clientInsets": {
+          "top": 40
+        }
+      }
+    },
+    {
+      "id": "ssh-posix-terminals",
+      "name": {
+        "zh": "SSH 与 POSIX 终端快捷方式适配",
+        "en": "SSH & POSIX Terminals Adapter"
+      },
+      "description": {
+        "zh": "在 Git Bash、PuTTY、Xshell、MobaXterm 等传统终端中改用 Ctrl+Insert / Shift+Insert 复制粘贴并读取划词自动复制，避免发送 Ctrl+C 中断会话。",
+        "en": "Uses Ctrl+Insert / Shift+Insert and selection auto-copy in terminals such as Git Bash, PuTTY, Xshell, and MobaXterm instead of Ctrl+C."
+      },
+      "kind": "adapter",
+      "apiVersion": 1,
+      "match": {
+        "process": [
+          "mintty.exe",
+          "putty.exe",
+          "kitty.exe",
+          "xshell.exe",
+          "mobaxterm.exe",
+          "mobaxterm_personal*.exe",
+          "securecrt.exe",
+          "alacritty.exe",
+          "wezterm-gui.exe"
+        ]
+      },
+      "adapter": {
+        "autoCopyMs": 100,
+        "copyShortcut": "ctrl+insert",
+        "pasteShortcut": "shift+insert",
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam",
+          "arrow"
+        ],
         "clientAreaOnly": true
       }
     },
@@ -352,7 +392,10 @@
         ]
       },
       "adapter": {
-        "editable": "always"
+        "editable": "always",
+        "clientInsets": {
+          "top": 40
+        }
       }
     },
     {

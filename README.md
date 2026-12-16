@@ -22,6 +22,6 @@ A rule manifest supports three rule kinds:
 
 1. **`website`**: Domain, wildcard, path, and `!exception` patterns for pausing auto-selection on specific websites.
 2. **`app`**: Basic per-process capture modes (`disabled`, `pure_uia`, `aggressive`).
-3. **`adapter`**: Declarative capture primitives for UIA policy, auto-copy window polling, clipboard staged write settling, cursor gating, Win32 editability overrides, and browser identification.
+3. **`adapter`**: Declarative capture primitives for UIA policy, capture mode, per-gesture suppression (`disableTriggers`), borderless titlebar safe zones (`clientInsets`), custom copy/paste shortcuts and settle delay (`copyShortcut`, `pasteShortcut`, `pasteSettleMs`), auto-copy window polling, clipboard staged write settling, cursor gating, Win32 editability overrides, explicit rule `priority`, negative window matchers (`excludeProcess` / `excludeWindowClass` / `excludeWindowTitle`), and browser identification.
 
 Unknown future fields and higher-version rule items follow forward-compatibility semantics: valid rules stay active while newer incompatible items clearly prompt the user to upgrade FlyClip.
