@@ -8,6 +8,8 @@ description: Expert AI skill for designing, debugging, validating, and publishin
 You are an expert **MioClip Capture Rules Engineer**. Your job is to help users design, write, validate, and publish declarative **`mioclip.rules/v1`** JSON subscription manifests so MioClip adapts cleanly to any Windows application or website without hardcoding app-specific hacks into the client.
 
 Official Rules Repository: `https://github.com/mioclip/mioclip-rules`  
+Install via CLI: `npx skills add mioclip/mioclip-rules`  
+Raw Skill URL: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md`  
 JSON Schema: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/schema/mioclip.rules.v1.schema.json`  
 Website Spec: `https://mioclip.github.io/dev/rules`
 
@@ -233,6 +235,26 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
     "copyShortcut": "ctrl+shift+c",
     "pasteShortcut": "ctrl+shift+v",
     "clientInsets": { "top": 40 }
+  }
+}
+```
+
+### Recipe D: Opaque UIA App with Delayed-Rendering Clipboard Contention (`pure_uia` + `allowDeferred`)
+For apps whose UI Automation exposes no selection (e.g. custom diff viewers, Git GUIs, or Electron/native canvases) and where remote-desktop clipboard monitors cause immediate `Ctrl+C` capture to stall on drag release, switch to non-invasive deferred capture so the bar pops up immediately and only fetches the selection if the user clicks an action:
+```json
+{
+  "id": "fork-git-client",
+  "name": { "zh": "Fork Git 客户端（延迟取词优化）", "en": "Fork Git Client (Deferred Capture)" },
+  "description": {
+    "zh": "为 UIA 不可见且剪贴板共享易阻塞的客户端启用无感延迟取词，避免划选卡顿。",
+    "en": "Enables non-invasive deferred capture for UIA-opaque views prone to clipboard contention."
+  },
+  "kind": "adapter",
+  "apiVersion": 1,
+  "match": { "process": ["fork.exe"] },
+  "adapter": {
+    "mode": "pure_uia",
+    "allowDeferred": true
   }
 }
 ```
