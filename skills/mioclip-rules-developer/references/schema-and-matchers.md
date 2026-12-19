@@ -40,6 +40,7 @@
 | `updatedAt` | `string` | No | ISO-8601 timestamp |
 | `minAppVersion` | `string` | No | Minimum MioClip version required for the entire manifest (e.g. `"0.1.0"`) |
 | `ttlSec` | `integer` | No | Suggested auto-sync cache TTL in seconds (`min: 60`; runtime clamps `[300, 604800]`, default `43200`) |
+| `platforms` | `("windows" \| "macos" \| "linux")[]` | No | Default target platforms inherited by rules that omit item-level `platforms` |
 | `rules` | `RuleItem[]` | Yes | Array of rule objects |
 
 ---
@@ -52,6 +53,7 @@
 | `name` | `string \| { zh?, en? }` | Yes | — | Rule display name |
 | `description` | `string \| { zh?, en? }` | No | — | Detailed explanation shown inside the `!` help popover |
 | `kind` | `"website" \| "app" \| "adapter"` | Yes | — | Category of rule behavior |
+| `platforms` | `("windows" \| "macos" \| "linux")[]` | No | All OSes (`website`) / `["windows"]` (`app`/`adapter`) | Restricts this rule to specific OSes (overrides manifest-level `platforms`) |
 | `apiVersion` | `integer` | No | `1` | Rule primitive API version (`> 1` flags item `UpgradeRequired` cleanly without breaking older rules) |
 | `minAppVersion` | `string` | No | — | Per-item minimum MioClip version |
 | `enabledByDefault` | `boolean` | No | `true` | Default toggle state when user installs the subscription |

@@ -22,6 +22,11 @@
     "updatedAt": { "type": "string" },
     "minAppVersion": { "type": "string" },
     "ttlSec": { "type": "integer", "minimum": 60 },
+    "platforms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["windows", "macos", "linux"] },
+      "description": "Default target platforms inherited by rules that omit platforms"
+    },
     "rules": {
       "type": "array",
       "items": { "$ref": "#/$defs/ruleItem" }
@@ -68,6 +73,11 @@
         "name": { "$ref": "#/$defs/localizedText" },
         "description": { "$ref": "#/$defs/localizedText" },
         "kind": { "type": "string", "enum": ["website", "app", "adapter"] },
+        "platforms": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["windows", "macos", "linux"] },
+          "description": "Target platforms for this rule (overrides manifest platforms; defaults to all OSes for website and [\"windows\"] for app/adapter)"
+        },
         "apiVersion": { "type": "integer", "minimum": 1, "default": 1 },
         "minAppVersion": { "type": "string" },
         "enabledByDefault": { "type": "boolean", "default": true },
