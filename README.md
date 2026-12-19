@@ -27,7 +27,7 @@ A rule manifest supports three rule kinds:
 ## Documentation & AI Skill
 
 - **Authoring Guide & Full Schema Reference**: [https://mioclip.github.io/dev/rules](https://mioclip.github.io/dev/rules) (中文: [https://mioclip.github.io/zh/dev/rules](https://mioclip.github.io/zh/dev/rules))
-- **AI Rule Developer Skill (`SKILL.md`)**: [`SKILL.md`](SKILL.md) (Raw: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/SKILL.md`)
+- **AI Rule Developer Skill (Progressive Disclosure)**: [`skills/mioclip-rules-developer/SKILL.md`](skills/mioclip-rules-developer/SKILL.md) (CLI: `npx skills add mioclip/mioclip-rules`, Raw: `https://raw.githubusercontent.com/mioclip/mioclip-rules/main/skills/mioclip-rules-developer/SKILL.md`)
 - **JSON Schema**: [`schema/mioclip.rules.v1.schema.json`](schema/mioclip.rules.v1.schema.json)
 
 Unknown future fields and higher-version rule items follow forward-compatibility semantics: valid rules stay active while newer incompatible items clearly prompt the user to upgrade MioClip.
