@@ -36,6 +36,7 @@ A rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL o
 - Never use `"mioclip-official"` as the `id` for third-party manifests.
 - Every `match` clause MUST include **at least one positive condition** (`process`, `windowClass`, or `windowTitle`); pure negative clauses are rejected.
 - Never use negative numbers inside `clientInsets`.
+- Always specify `"platforms": ["windows"]` (or `"macos"` / `"linux"`) on OS-specific `app`/`adapter` rules or at manifest top level; `website` rules without `platforms` apply on all OSes.
 - Set item-level `minAppVersion` (and bump `apiVersion` when introducing new primitives) so older clients keep sibling rules active and flag only incompatible items as **Upgrade Required**.
 
 ## Progressive Disclosure References
@@ -52,5 +53,6 @@ Load **only** the file(s) relevant to the current task:
 1. Validate JSON syntax against `schema/mioclip.rules.v1.schema.json`.
 2. Ensure manifest `id` and every rule `id` match `^[a-z0-9][a-z0-9._-]{1,63}$` with no duplicates.
 3. Verify every `match` clause has at least one positive field (`process`, `windowClass`, or `windowTitle`).
-4. Provide bilingual `{ "zh": "...", "en": "..." }` `name` and `description` for the `!` help popover.
-5. Bump manifest `version` and `updatedAt` so existing subscribers receive updates on next startup sync.
+4. Set `"platforms"` on OS-specific `app`/`adapter` rules (e.g. `["windows"]`) so future macOS/Linux clients never load mismatched rules.
+5. Provide bilingual `{ "zh": "...", "en": "..." }` `name` and `description` for the `!` help popover.
+6. Bump manifest `version` and `updatedAt` so existing subscribers receive updates on next startup sync.
