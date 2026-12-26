@@ -12,8 +12,8 @@
   },
   "author": "MioClip Team",
   "homepage": "https://github.com/mioclip/mioclip-rules",
-  "version": "1.3.4",
-  "updatedAt": "2026-12-26T15:05:00Z",
+  "version": "1.3.5",
+  "updatedAt": "2026-12-26T15:15:00Z",
   "minAppVersion": "0.1.0",
   "ttlSec": 43200,
   "rules": [
@@ -783,6 +783,165 @@
       ],
       "adapter": {
         "mode": "disabled"
+      }
+    },
+    {
+      "id": "macos-spreadsheets",
+      "name": {
+        "zh": "macOS 电子表格防误触",
+        "en": "macOS Spreadsheets Guard"
+      },
+      "description": {
+        "zh": "框选单元格区域或拖拽行列时自动静默，双击进入单元格或公式栏出现文本光标时支持取词与粘贴。",
+        "en": "Silences non-IBeam cell range drags while enabling selection capture and paste inside active cells and the formula bar."
+      },
+      "kind": "adapter",
+      "platforms": ["macos"],
+      "apiVersion": 1,
+      "match": [
+        {
+          "windowClass": [
+            "com.microsoft.excel",
+            "com.apple.iwork.numbers"
+          ]
+        },
+        {
+          "process": [
+            "microsoft excel",
+            "numbers"
+          ]
+        }
+      ],
+      "adapter": {
+        "suppressNonIbeam": true,
+        "preferPlace": "below",
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam"
+        ],
+        "clientAreaOnly": true
+      }
+    },
+    {
+      "id": "macos-code-editors",
+      "name": {
+        "zh": "macOS 代码编辑器与 IDE 输入区适配",
+        "en": "macOS Code Editors & IDEs"
+      },
+      "description": {
+        "zh": "将常见 macOS 代码编辑器与 IDE 识别为可编辑区域以稳定支持长按/双击粘贴，并忽略顶部标签栏区域的非文本误触。",
+        "en": "Recognizes common macOS code editors and IDEs as editable surfaces while ignoring non-text gestures in the top tab bar."
+      },
+      "kind": "adapter",
+      "platforms": ["macos"],
+      "apiVersion": 1,
+      "match": [
+        {
+          "windowClass": [
+            "com.microsoft.vscode",
+            "com.microsoft.vscodeinsiders",
+            "com.vscodium",
+            "com.todesktop.230313mzl4w4u92",
+            "com.exafunction.windsurf",
+            "dev.zed.zed",
+            "dev.zed.zed-preview",
+            "com.apple.dt.xcode",
+            "com.sublimetext.*",
+            "com.jetbrains.*",
+            "com.google.android.studio",
+            "com.coteditor.coteditor",
+            "com.barebones.bbedit",
+            "com.panic.nova",
+            "com.neovide.neovide",
+            "org.vim.macvim",
+            "org.gnu.emacs"
+          ]
+        },
+        {
+          "process": [
+            "zed",
+            "xcode",
+            "sublime_text",
+            "sublime text",
+            "cursor",
+            "windsurf",
+            "coteditor",
+            "bbedit",
+            "nova",
+            "neovide",
+            "macvim",
+            "idea",
+            "pycharm",
+            "webstorm",
+            "clion",
+            "goland",
+            "rider",
+            "rustrover",
+            "datagrip",
+            "rubymine",
+            "phpstorm",
+            "fleet",
+            "studio"
+          ]
+        }
+      ],
+      "adapter": {
+        "editable": "always",
+        "clientInsets": {
+          "top": 40
+        }
+      }
+    },
+    {
+      "id": "macos-design-canvas",
+      "name": {
+        "zh": "macOS 设计画布与思维导图防误触",
+        "en": "macOS Design Canvas & Mind Map Guard"
+      },
+      "description": {
+        "zh": "在画布拖拽图层或框选节点时保持静默，仅在文本编辑光标出现时触发工具条。",
+        "en": "Suppresses non-IBeam canvas drags and selection boxes so MioClip only triggers while editing text."
+      },
+      "kind": "adapter",
+      "platforms": ["macos"],
+      "apiVersion": 1,
+      "match": [
+        {
+          "windowClass": [
+            "com.figma.desktop",
+            "com.bohemiancoding.sketch3",
+            "com.adobe.photoshop",
+            "com.adobe.illustrator",
+            "com.adobe.premierepro*",
+            "com.adobe.aftereffects",
+            "com.adobe.indesign",
+            "com.adobe.xd",
+            "com.seriflabs.affinitydesigner*",
+            "com.seriflabs.affinityphoto*",
+            "com.seriflabs.affinitypublisher*",
+            "com.apple.freeform",
+            "org.blenderfoundation.blender",
+            "com.pixelmatorteam.pixelmator*",
+            "net.xmind.vana.app",
+            "com.ideasoncanvas.mindnode*",
+            "com.omnigroup.omnigraffle*"
+          ]
+        },
+        {
+          "process": [
+            "figma",
+            "sketch",
+            "freeform",
+            "blender",
+            "pixelmator pro",
+            "xmind",
+            "mindnode",
+            "omnigraffle"
+          ]
+        }
+      ],
+      "adapter": {
+        "suppressNonIbeam": true
       }
     },
     {
