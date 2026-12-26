@@ -12,8 +12,8 @@
   },
   "author": "MioClip Team",
   "homepage": "https://github.com/mioclip/mioclip-rules",
-  "version": "1.3.2",
-  "updatedAt": "2026-12-24T10:52:00Z",
+  "version": "1.3.4",
+  "updatedAt": "2026-12-26T15:05:00Z",
   "minAppVersion": "0.1.0",
   "ttlSec": 43200,
   "rules": [
@@ -686,6 +686,50 @@
       }
     },
     {
+      "id": "macos-herdr-terminal",
+      "name": {
+        "zh": "macOS Herdr 终端与 Agent 输入区适配",
+        "en": "macOS Herdr Terminal & Agent Input Adapter"
+      },
+      "description": {
+        "zh": "适配 macOS Herdr GPUI 终端自动复制选区与智能体输入区，禁止发送 Cmd+C 以免清空选区。",
+        "en": "Enables terminal auto-copy capture and agent TUI paste gestures in Herdr on macOS without injecting Cmd+C."
+      },
+      "kind": "adapter",
+      "platforms": ["macos"],
+      "apiVersion": 1,
+      "match": [
+        {
+          "windowClass": [
+            "dev.herdr.app"
+          ]
+        },
+        {
+          "process": [
+            "herdr"
+          ]
+        }
+      ],
+      "adapter": {
+        "mode": "aggressive",
+        "uia": "skip",
+        "autoCopyMs": 350,
+        "allowCtrlC": false,
+        "allowDeferred": false,
+        "editable": "client_cursors",
+        "editableCursors": [
+          "ibeam",
+          "arrow",
+          "hidden"
+        ],
+        "clientAreaOnly": true,
+        "clientInsets": {
+          "top": 40
+        },
+        "pasteSettleMs": 60
+      }
+    },
+    {
       "id": "macos-remote-desktop",
       "name": {
         "zh": "macOS 远程桌面与虚拟机（静默）",
@@ -701,6 +745,7 @@
       "match": [
         {
           "windowClass": [
+            "com.netease.uuremote",
             "com.carriez.rustdesk",
             "tv.parsec.www",
             "com.moonlight-stream.moonlight",
@@ -717,6 +762,9 @@
         },
         {
           "process": [
+            "uuremote",
+            "uuremoteserver",
+            "uu远程",
             "rustdesk",
             "parsec",
             "moonlight",
