@@ -11,6 +11,7 @@
     "en": "Uses Ctrl+Insert / Shift+Insert and selection auto-copy without sending Ctrl+C."
   },
   "kind": "adapter",
+  "platforms": ["windows"],
   "apiVersion": 1,
   "match": {
     "process": ["mintty.exe", "putty.exe", "xshell.exe", "mobaxterm.exe", "wezterm-gui.exe"],
@@ -38,6 +39,7 @@
     "en": "Disables Hold triggers and custom titlebar noise while keeping drag selection inside text boxes."
   },
   "kind": "adapter",
+  "platforms": ["windows"],
   "apiVersion": 1,
   "match": {
     "process": ["figma.exe", "xmind.exe", "excalidraw.exe"]
@@ -58,6 +60,7 @@
   "id": "wt-override",
   "name": { "zh": "Windows Terminal 专属覆写", "en": "Windows Terminal Override" },
   "kind": "adapter",
+  "platforms": ["windows"],
   "priority": 10,
   "match": { "process": ["windowsterminal.exe"] },
   "adapter": {
@@ -81,6 +84,7 @@ For apps whose UI Automation exposes no selection (e.g. custom diff viewers, Git
     "en": "Enables non-invasive deferred capture for UIA-opaque views prone to clipboard contention."
   },
   "kind": "adapter",
+  "platforms": ["windows"],
   "apiVersion": 1,
   "match": { "process": ["fork.exe"] },
   "adapter": {
@@ -89,3 +93,41 @@ For apps whose UI Automation exposes no selection (e.g. custom diff viewers, Git
   }
 }
 ```
+
+## Recipe E: macOS Application / Terminal Adapter (Bundle ID + Process OR Match)
+
+On macOS, `windowClass` matches the **lowercased App Bundle ID** and `process` matches the **lowercased app/process name**. Matching both via an OR-clause array keeps rules resilient across versions and launchers:
+
+```json
+{
+  "id": "macos-terminals-example",
+  "name": { "zh": "macOS 终端模拟器增强取词", "en": "macOS Terminal Emulators" },
+  "description": {
+    "zh": "对 macOS 主流终端启用积极剪贴板取词回退并标记为可编辑，稳定支持复制与粘贴。",
+    "en": "Enables aggressive clipboard fallback and editable paste handling across common macOS terminals."
+  },
+  "kind": "adapter",
+  "platforms": ["macos"],
+  "apiVersion": 1,
+  "match": [
+    {
+      "windowClass": [
+        "com.apple.terminal",
+        "com.googlecode.iterm2",
+        "com.mitchellh.ghostty"
+      ]
+    },
+    {
+      "process": ["terminal", "iterm2", "ghostty"]
+    }
+  ],
+  "adapter": {
+    "mode": "aggressive",
+    "copyShortcut": "ctrl+c",
+    "editable": "always",
+    "pasteSettleMs": 60
+  }
+}
+```
+
+> Tip: For macOS GPU/TUI terminals that auto-copy on selection release (such as Herdr), combine `"uia": "skip"` with `"autoCopyMs": 350` so MioClip reads the selection without triggering AX queries or sending copy shortcuts.

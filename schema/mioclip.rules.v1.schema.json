@@ -48,8 +48,16 @@
     "matchClause": {
       "type": "object",
       "properties": {
-        "process": { "type": "array", "items": { "type": "string" } },
-        "windowClass": { "type": "array", "items": { "type": "string" } },
+        "process": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Executable basename on Windows (e.g. code.exe) or lowercased app/process name on macOS (e.g. terminal); supports * and ? globs"
+        },
+        "windowClass": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Win32 window/root class on Windows, or lowercased App Bundle ID on macOS (e.g. com.apple.terminal); supports * and ? globs"
+        },
         "windowTitle": { "type": "array", "items": { "type": "string" } },
         "excludeProcess": { "type": "array", "items": { "type": "string" } },
         "excludeWindowClass": { "type": "array", "items": { "type": "string" } },

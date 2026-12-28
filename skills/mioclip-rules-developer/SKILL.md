@@ -5,7 +5,7 @@ description: Expert AI skill for designing, debugging, validating, and publishin
 
 # MioClip Rule Subscription Developer (`mioclip.rules/v1`)
 
-Design, write, validate, and publish declarative **`mioclip.rules/v1`** JSON subscription manifests so MioClip adapts cleanly to any Windows application or website without hardcoding app-specific hacks into the client.
+Design, write, validate, and publish declarative **`mioclip.rules/v1`** JSON subscription manifests so MioClip adapts cleanly to any Windows or macOS application or website without hardcoding app-specific hacks into the client.
 
 - **Install CLI**: `npx skills add mioclip/mioclip-rules`
 - **Repository**: `https://github.com/mioclip/mioclip-rules`
@@ -16,6 +16,7 @@ Design, write, validate, and publish declarative **`mioclip.rules/v1`** JSON sub
 
 A rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL or imported locally:
 - **URL**: **MioClip → Rules → Subscriptions → Add Subscription → Subscribe from URL**
+- **Local file**: Double-click `.miocliprules` (associated on Windows & macOS) or drag-and-drop `.miocliprules` / `.json` into **Rules → Subscriptions**.
 - **One-click deep link**: `mioclip://subscribe-rules?url=<url_encoded_manifest_json_url>`
 - **Sync**: ETag conditional sync (`If-None-Match`) on cold start, TTL throttling by `ttlSec` (clamped `[300, 604800]`, default `43200`), and automatic GitHub Raw mirror failover.
 
@@ -30,6 +31,8 @@ A rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL o
 | `app` | `match` + `mode` | High-level strategy: `"disabled"`, `"pure_uia"` (Non-invasive), or `"aggressive"` |
 | `adapter` | `match` + `adapter: { ... }` | Fine-grained tuning (UIA skip, editability, `clientInsets`, `disableTriggers`, shortcuts, `autoCopyMs`, `allowDeferred`, browser detection) |
 
+> Note: Per-app **Tools Bar** suppression (**Rules → Tools Bar**) is stored locally per OS, not inside `mioclip.rules/v1` subscriptions.
+
 ## Forward Compatibility & Hard Rules
 
 - Keep `"schema": "mioclip.rules/v1"` unless breaking syntax requires a major bump.
@@ -37,6 +40,7 @@ A rule subscription is a single JSON file (`<= 2 MB`), hosted on any HTTPS URL o
 - Every `match` clause MUST include **at least one positive condition** (`process`, `windowClass`, or `windowTitle`); pure negative clauses are rejected.
 - Never use negative numbers inside `clientInsets`.
 - Always specify `"platforms": ["windows"]` (or `"macos"` / `"linux"`) on OS-specific `app`/`adapter` rules or at manifest top level; `website` rules without `platforms` apply on all OSes.
+- On **macOS**, `match.windowClass` matches the **lowercased App Bundle ID** (e.g. `"com.apple.terminal"`) and `match.process` matches the **lowercased app/process name** (e.g. `"terminal"`). Use an OR-clause array matching both for reliable macOS rules.
 - Set item-level `minAppVersion` (and bump `apiVersion` when introducing new primitives) so older clients keep sibling rules active and flag only incompatible items as **Upgrade Required**.
 
 ## Progressive Disclosure References
@@ -53,6 +57,6 @@ Load **only** the file(s) relevant to the current task:
 1. Validate JSON syntax against `schema/mioclip.rules.v1.schema.json`.
 2. Ensure manifest `id` and every rule `id` match `^[a-z0-9][a-z0-9._-]{1,63}$` with no duplicates.
 3. Verify every `match` clause has at least one positive field (`process`, `windowClass`, or `windowTitle`).
-4. Set `"platforms"` on OS-specific `app`/`adapter` rules (e.g. `["windows"]`) so future macOS/Linux clients never load mismatched rules.
+4. Set `"platforms"` on OS-specific `app`/`adapter` rules (e.g. `["windows"]` or `["macos"]`) so Windows, macOS, and Linux clients never load mismatched rules.
 5. Provide bilingual `{ "zh": "...", "en": "..." }` `name` and `description` for the `!` help popover.
 6. Bump manifest `version` and `updatedAt` so existing subscribers receive updates on next startup sync.

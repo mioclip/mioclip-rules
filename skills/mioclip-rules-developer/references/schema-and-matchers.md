@@ -86,11 +86,11 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 
 | Field | Matches Against | Syntax |
 | :--- | :--- | :--- |
-| `process` | Process executable basename (`code.exe`, case-insensitive, `.exe` optional) | Exact or `*` / `?` glob (`"mobaxterm_personal*.exe"`) |
-| `windowClass` | Win32 window class **or** root ancestor class (lowercased) | Exact or glob (`"chrome_widgetwin_*"`) |
+| `process` | Windows executable basename (`code.exe`, case-insensitive, `.exe` optional) or macOS lowercased app/process name (`terminal`, `path finder`) | Exact or `*` / `?` glob (`"mobaxterm_personal*.exe"`) |
+| `windowClass` | Windows: Win32 window class or root ancestor class (lowercased); macOS: **lowercased App Bundle ID** (`com.apple.finder`, `com.googlecode.iterm2`) | Exact or glob (`"chrome_widgetwin_*"`) |
 | `windowTitle` | Window title or root window title | Exact or glob (`"*Password*"`) |
 | `excludeProcess` | Rejects clause if process matches | Exact or glob |
-| `excludeWindowClass` | Rejects clause if window/root class matches | Exact or glob |
+| `excludeWindowClass` | Rejects clause if window/root class (Windows) or bundle ID (macOS) matches | Exact or glob |
 | `excludeWindowTitle` | Rejects clause if title matches | Exact or glob |
 
 ---
@@ -100,7 +100,7 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 | Field | Type | Default | What It Controls |
 | :--- | :--- | :--- | :--- |
 | `mode` | `"disabled" \| "pure_uia" \| "aggressive"` | — | Capture strategy mode override |
-| `uia` | `"default" \| "skip"` | `"default"` | `"skip"` skips UI Automation tree queries (crucial for custom GPU/TUI canvases like GPUI/terminals) |
+| `uia` | `"default" \| "skip"` | `"default"` | `"skip"` skips Windows UIA / macOS AX tree queries (crucial for custom GPU/TUI canvases like GPUI/terminals) |
 | `editable` | `"default" \| "always" \| "never" \| "win32_edit_only" \| "client_cursors"` | `"default"` | How Hold/Double-Click determines whether paste actions should appear (`"never"` also applies when hovering child/preview windows) |
 | `editableCursors` | `("ibeam" \| "arrow" \| "hidden" \| "custom")[]` | `[]` | Allowed Win32 cursor shapes when `editable: "client_cursors"` |
 | `clientAreaOnly` | `boolean` | `false` | Requires `WM_NCHITTEST == HTCLIENT` so title bars, borders, and resize grips are excluded from Hold/Double-Click |
@@ -109,8 +109,8 @@ Inside a single clause, all non-empty positive conditions are **AND-ed**, and al
 | `suppressNonIbeam` | `boolean` | `false` | Ignores all drag/selection gestures when cursor is not `I-Beam` (also checked across start/trigger/end windows) |
 | `cursorExempt` | `boolean` | `false` | Allows clipboard fallback & deferred capture even when app draws custom non-standard cursor handles (e.g. PDF readers, WPS) |
 | `allowCtrlC` | `boolean` | `true` | Set `false` to prevent any automatic or on-demand copy keystroke injection (critical for TUI/terminals) |
-| `copyShortcut` | `"ctrl+c" \| "ctrl+insert" \| "ctrl+shift+c" \| "none"` | `"ctrl+c"` | Keystroke used for clipboard capture and `before: copy` extension steps |
-| `pasteShortcut` | `"ctrl+v" \| "shift+insert" \| "ctrl+shift+v"` | `"ctrl+v"` | Keystroke used for built-in Paste, `after: paste-result`, `paste-plain`, and `mioclip.paste()` |
+| `copyShortcut` | `"ctrl+c" \| "ctrl+insert" \| "ctrl+shift+c" \| "none"` | `"ctrl+c"` | Keystroke used for clipboard capture and `before: copy` extension steps (`"ctrl+c"` maps to `Cmd+C` on macOS) |
+| `pasteShortcut` | `"ctrl+v" \| "shift+insert" \| "ctrl+shift+v"` | `"ctrl+v"` | Keystroke used for built-in Paste, `after: paste-result`, `paste-plain`, and `mioclip.paste()` (`"ctrl+v"` maps to `Cmd+V` on macOS) |
 | `pasteSettleMs` | `integer` (`10..2000`) | `150` | Delay before restoring original clipboard after injecting a paste shortcut |
 | `allowDeferred` | `boolean` | `true` | Set `false` to disallow empty deferred toolbars when UIA/clipboard yields no selection |
 | `autoCopyMs` | `integer` | — | Window (ms) after mouse release to read terminal auto-copy clipboard updates without injecting keys |
